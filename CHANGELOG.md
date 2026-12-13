@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.0.1 (2026-12-13)
+
+- Translations completed for log messages, filter summaries (Auto mode, floor price) and combined messages (English and Spanish).
+
 ## 4.0.0 (2026-12-13)
 
 First public release.
