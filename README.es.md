@@ -2,6 +2,8 @@
 
 [English](README.md) · [Français](README.fr.md) · **Español**
 
+Web: **https://cestunnom.github.io/ut-sniper/es/**
+
 UT Sniper es un **autobuyer y bot de snipe gratuito y de código abierto para la web app de EA SPORTS FC 27 Ultimate Team** (FUT 27). Funciona como un script de Tampermonkey en tu navegador y añade un panel junto a la web app. Hace snipe en el mercado de fichajes, puja en subastas, pone en venta las compras y completa secciones de la Galería FUT. Nunca modifica las pantallas de EA, así que funciona junto a **Paletools**.
 
 La interfaz está disponible en **español, inglés y francés**, con tema claro u oscuro.
@@ -40,6 +42,26 @@ Tampermonkey busca actualizaciones automáticamente.
 5. Pulsa **Iniciar**. Todo lo que hace el bot aparece en el registro, en la parte inferior del panel.
 
 El idioma sigue al de tu navegador. Cámbialo con el botón del globo en la barra izquierda. El botón de encima alterna entre tema automático, claro y oscuro.
+
+## Preguntas frecuentes
+
+**¿Cómo instalo un autobuyer para FC 27?**
+Instala la extensión Tampermonkey, abre el enlace de instalación de UT Sniper y pulsa Instalar. El panel aparece en la web app de EA FC 27 como una insignia UT abajo a la derecha.
+
+**¿Un autobuyer puede hacer que baneen mi cuenta de FC 27?**
+Sí. Cualquier automatización de la web app incumple el Acuerdo de usuario de EA y puede suponer una restricción del mercado, una suspensión o un baneo permanente. UT Sniper mantiene un ritmo parecido al de una persona y se detiene ante los captchas, pero ningún ajuste elimina el riesgo.
+
+**¿UT Sniper funciona con Paletools?**
+Sí. UT Sniper nunca modifica las pantallas ni las funciones de EA, así que funciona junto a Paletools. También puede leer tus cartas de primer propietario en Paletools para la Galería FUT.
+
+**¿UT Sniper es gratis?**
+Sí, gratis y de código abierto con licencia MIT. Todo el código está en GitHub.
+
+**¿Qué navegadores e idiomas admite?**
+Firefox y Chrome con Tampermonkey. La interfaz está en español, inglés y francés, con tema claro u oscuro.
+
+**¿Mis credenciales de EA están seguras?**
+El inicio de sesión automático está desactivado por defecto. Si lo activas, tu e-mail y tu contraseña se quedan en el almacenamiento de Tampermonkey de tu ordenador y solo se envían al formulario de inicio de sesión de EA. No están cifrados: cualquiera con acceso a tu sesión puede leerlos.
 
 ## Privacidad
 

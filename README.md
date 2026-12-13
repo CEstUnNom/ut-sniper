@@ -2,6 +2,8 @@
 
 **English** · [Français](README.fr.md) · [Español](README.es.md)
 
+Website: **https://cestunnom.github.io/ut-sniper/**
+
 UT Sniper is a free, open-source **autobuyer and sniping bot for the EA SPORTS FC 27 Ultimate Team web app** (FUT 27). It runs as a Tampermonkey userscript in your browser and adds a side panel next to the web app. It snipes the transfer market, places bids, lists purchases automatically and completes FUT Gallery sections. It never modifies EA's screens, so it works alongside **Paletools**.
 
 The interface is available in **English, French and Spanish**, with light and dark themes.
@@ -40,6 +42,26 @@ Tampermonkey checks for updates automatically.
 5. Click **Start**. Everything the bot does is shown in the log at the bottom of the panel.
 
 The language follows your browser (French, Spanish, otherwise English). Change it with the globe button in the left bar. The button above it switches between automatic, light and dark themes.
+
+## FAQ
+
+**How do I install an autobuyer for FC 27?**
+Install the Tampermonkey browser extension, then open the UT Sniper install link and click Install. The panel appears on the EA FC 27 web app as a UT badge at the bottom right.
+
+**Can an autobuyer get my FC 27 account banned?**
+Yes. Any automation of the web app breaks EA's User Agreement and can lead to a transfer market ban, a suspension or a permanent ban. UT Sniper uses a human-like pace and stops on captchas, but no setting removes the risk.
+
+**Does UT Sniper work with Paletools?**
+Yes. UT Sniper never changes EA's screens or functions, so it runs alongside Paletools. It can also read your first-owner cards from Paletools for the FUT Gallery.
+
+**Is UT Sniper free?**
+Yes. It is free and open source under the MIT license. The full code is on GitHub.
+
+**Which browsers and languages are supported?**
+Firefox and Chrome with Tampermonkey. The interface is available in English, French and Spanish, in light or dark theme.
+
+**Are my EA credentials safe?**
+Automatic login is off by default. If you enable it, your e-mail and password stay in Tampermonkey's storage on your computer and are only sent to EA's login form. They are not encrypted, so anyone with access to your computer session can read them.
 
 ## Privacy
 

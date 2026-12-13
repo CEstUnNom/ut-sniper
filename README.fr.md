@@ -2,6 +2,8 @@
 
 [English](README.md) · **Français** · [Español](README.es.md)
 
+Site : **https://cestunnom.github.io/ut-sniper/fr/**
+
 UT Sniper est un **autobuyer et bot de snipe gratuit et open source pour le web app EA SPORTS FC 27 Ultimate Team** (FUT 27). Il fonctionne comme un script Tampermonkey dans ton navigateur et ajoute un panneau à côté du web app. Il snipe le marché des transferts, place des enchères, remet en vente les achats et complète les rubriques de la Galerie FUT. Il ne modifie jamais les écrans d'EA : il fonctionne donc avec **Paletools**.
 
 L'interface existe en **français, anglais et espagnol**, en thème clair ou sombre.
@@ -40,6 +42,26 @@ Tampermonkey vérifie les mises à jour automatiquement.
 5. Clique sur **Démarrer**. Tout ce que fait le bot s'affiche dans le journal en bas du panneau.
 
 La langue suit celle du navigateur. Change-la avec le bouton globe dans la barre de gauche. Le bouton au-dessus passe du thème automatique au clair, puis au sombre.
+
+## Questions fréquentes
+
+**Comment installer un autobuyer pour FC 27 ?**
+Installe l'extension Tampermonkey, ouvre le lien d'installation de UT Sniper et clique sur Installer. Le panneau apparaît sur le web app EA FC 27 sous forme d'un badge UT en bas à droite.
+
+**Un autobuyer peut-il faire bannir mon compte FC 27 ?**
+Oui. Toute automatisation du web app enfreint les conditions d'EA et peut entraîner une restriction du marché, une suspension ou un bannissement définitif. UT Sniper garde un rythme proche d'un humain et s'arrête sur les captchas, mais aucun réglage ne supprime le risque.
+
+**UT Sniper fonctionne-t-il avec Paletools ?**
+Oui. UT Sniper ne modifie jamais les écrans ni les fonctions d'EA : il tourne à côté de Paletools. Il peut aussi lire tes cartes premier détenteur dans Paletools pour la Galerie FUT.
+
+**UT Sniper est-il gratuit ?**
+Oui, gratuit et open source sous licence MIT. Tout le code est sur GitHub.
+
+**Quels navigateurs et quelles langues ?**
+Firefox et Chrome avec Tampermonkey. L'interface existe en français, anglais et espagnol, en thème clair ou sombre.
+
+**Mes identifiants EA sont-ils en sécurité ?**
+La reconnexion automatique est désactivée par défaut. Si tu l'actives, ton e-mail et ton mot de passe restent dans le stockage Tampermonkey de ton ordinateur et ne sont envoyés qu'au formulaire de connexion d'EA. Ils ne sont pas chiffrés : toute personne ayant accès à ta session peut les lire.
 
 ## Confidentialité
 

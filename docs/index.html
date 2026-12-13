@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UT Sniper: free FC 27 Ultimate Team autobuyer (Tampermonkey)</title>
+<meta name="description" content="Free, open-source autobuyer and sniping bot for the EA FC 27 Ultimate Team web app: snipe, bids, auto-listing, FUT Gallery completion. English, French, Spanish. Works with Paletools.">
+<link rel="canonical" href="https://cestunnom.github.io/ut-sniper/">
+<link rel="alternate" hreflang="en" href="https://cestunnom.github.io/ut-sniper/">
+<link rel="alternate" hreflang="fr" href="https://cestunnom.github.io/ut-sniper/fr/">
+<link rel="alternate" hreflang="es" href="https://cestunnom.github.io/ut-sniper/es/">
+<link rel="alternate" hreflang="x-default" href="https://cestunnom.github.io/ut-sniper/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UT Sniper: free FC 27 Ultimate Team autobuyer (Tampermonkey)">
+<meta property="og:description" content="Free, open-source autobuyer and sniping bot for the EA FC 27 Ultimate Team web app: snipe, bids, auto-listing, FUT Gallery completion. English, French, Spanish. Works with Paletools.">
+<meta property="og:url" content="https://cestunnom.github.io/ut-sniper/">
+<meta property="og:image" content="https://cestunnom.github.io/ut-sniper/screenshot.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "UT Sniper", "applicationCategory": "BrowserApplication", "operatingSystem": "Windows, macOS, Linux (Firefox, Chrome + Tampermonkey)", "description": "Free, open-source autobuyer and sniping bot for the EA FC 27 Ultimate Team web app: snipe, bids, auto-listing, FUT Gallery completion. English, French, Spanish. Works with Paletools.", "url": "https://cestunnom.github.io/ut-sniper/", "downloadUrl": "https://raw.githubusercontent.com/CEstUnNom/ut-sniper/main/ut-sniper.user.js", "softwareVersion": "4.0.1", "license": "https://opensource.org/licenses/MIT", "inLanguage": ["en", "fr", "es"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": [{"@type": "Person", "name": "CEstUnNom", "url": "https://github.com/CEstUnNom"}], "codeRepository": "https://github.com/CEstUnNom/ut-sniper"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I install an autobuyer for FC 27?", "acceptedAnswer": {"@type": "Answer", "text": "Install the Tampermonkey browser extension, then open the UT Sniper install link and click Install. The panel appears on the EA FC 27 web app as a UT badge at the bottom right."}}, {"@type": "Question", "name": "Can an autobuyer get my FC 27 account banned?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Any automation of the web app breaks EA's User Agreement and can lead to a transfer market ban, a suspension or a permanent ban. UT Sniper uses a human-like pace and stops on captchas, but no setting removes the risk."}}, {"@type": "Question", "name": "Does UT Sniper work with Paletools?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. UT Sniper never changes EA's screens or functions, so it runs alongside Paletools. It can also read your first-owner cards from Paletools for the FUT Gallery."}}, {"@type": "Question", "name": "Is UT Sniper free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free and open source under the MIT license. The full code is on GitHub."}}, {"@type": "Question", "name": "Which browsers and languages are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Firefox and Chrome with Tampermonkey. The interface is available in English, French and Spanish, in light or dark theme."}}, {"@type": "Question", "name": "Are my EA credentials safe?", "acceptedAnswer": {"@type": "Answer", "text": "Automatic login is off by default. If you enable it, your e-mail and password stay in Tampermonkey's storage on your computer and are only sent to EA's login form. They are not encrypted, so anyone with access to your computer session can read them."}}]}]</script>
+<style>:root{--bg:#f7f7f5;--card:#fff;--line:#e4e4e0;--text:#1b1d21;--muted:#5e646e;--accent:#d9820b;--accent-text:#8f5300;--warn:#fcefd9}
+@media (prefers-color-scheme:dark){:root{--bg:#111317;--card:#1a1d23;--line:#2a2e36;--text:#e8eaee;--muted:#9aa1ac;--accent:#f0a23b;--accent-text:#f3b562;--warn:#2b2418}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 20px 64px}nav.lang{display:flex;gap:14px;justify-content:flex-end;font-size:14px}
+a{color:var(--accent-text)}h1{font-size:44px;line-height:1.1;margin:24px 0 8px}h2{font-size:24px;margin:48px 0 16px}h3{font-size:17px;margin:0 0 6px}
+.tag{font-size:20px;font-weight:600;margin:0 0 12px}.lead{color:var(--muted);max-width:720px}.cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:650;text-decoration:none;border:1px solid var(--line);color:var(--text);background:var(--card)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1b1d21}.warn{background:var(--warn);border-radius:10px;padding:12px 16px;font-size:14px}
+img.shot{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin-top:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.card p{margin:0;color:var(--muted);font-size:15px}
+ol{padding-left:22px}details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px}summary{font-weight:650;cursor:pointer}details p{margin:8px 0 0;color:var(--muted)}
+footer{margin-top:48px;color:var(--muted);font-size:14px}</style>
+</head>
+<body>
+<main>
+<nav class="lang" aria-label="Language"><a href="" hreflang="en" aria-current="page">English</a> · <a href="fr/" hreflang="fr">Français</a> · <a href="es/" hreflang="es">Español</a></nav>
+<header>
+<h1>UT Sniper</h1>
+<p class="tag">Free autobuyer for the EA FC 27 Ultimate Team web app</p>
+<p class="lead">A Tampermonkey userscript that snipes the transfer market, places bids, lists your purchases and completes FUT Gallery sections. It never modifies EA&#x27;s screens, so it works alongside Paletools.</p>
+<div class="cta"><a class="btn primary" href="https://raw.githubusercontent.com/CEstUnNom/ut-sniper/main/ut-sniper.user.js">Install with Tampermonkey</a><a class="btn" href="https://github.com/CEstUnNom/ut-sniper">View on GitHub</a></div>
+<p class="warn">Automating the FC Ultimate Team web app is against EA&#x27;s User Agreement and can lead to a transfer market ban or an account ban. Use at your own risk. Not affiliated with Electronic Arts.</p>
+<img class="shot" src="screenshot.png" width="1064" height="900" alt="UT Sniper panel in dark and light themes">
+</header>
+<section><h2>Features</h2><div class="grid"><div class="card"><h3>Sniping</h3><p>Several filters in rotation, fixed max price, % of FUTBIN price or an automatic floor measured on the market.</p></div><div class="card"><h3>Bids</h3><p>Bids on auctions ending soon, automatic outbidding, one max-bid rule per filter.</p></div><div class="card"><h3>Selling</h3><p>Automatic listing after each purchase at the FUTBIN or fut.gg price, relisting, clearing sold items.</p></div><div class="card"><h3>FUT Gallery</h3><p>Completes a gallery section club by club up to the tier you choose, at the lowest cost.</p></div><div class="card"><h3>Safety</h3><p>Human-like search pace, automatic pauses, safety pause when EA limits requests, stop on captcha.</p></div><div class="card"><h3>Alerts</h3><p>Sounds, browser notifications, Discord and Telegram messages.</p></div></div></section>
+<section><h2>Installation</h2><ol><li>Install the Tampermonkey extension for Firefox or Chrome (on Chrome, enable “Allow user scripts” in the extension details).</li><li>Click “Install with Tampermonkey” above, then “Install” in the Tampermonkey tab.</li><li>Open the FC 27 web app and log in. Click the UT badge at the bottom right to open the panel.</li></ol></section>
+<section><h2>Frequently asked questions</h2><details><summary>How do I install an autobuyer for FC 27?</summary><p>Install the Tampermonkey browser extension, then open the UT Sniper install link and click Install. The panel appears on the EA FC 27 web app as a UT badge at the bottom right.</p></details><details><summary>Can an autobuyer get my FC 27 account banned?</summary><p>Yes. Any automation of the web app breaks EA&#x27;s User Agreement and can lead to a transfer market ban, a suspension or a permanent ban. UT Sniper uses a human-like pace and stops on captchas, but no setting removes the risk.</p></details><details><summary>Does UT Sniper work with Paletools?</summary><p>Yes. UT Sniper never changes EA&#x27;s screens or functions, so it runs alongside Paletools. It can also read your first-owner cards from Paletools for the FUT Gallery.</p></details><details><summary>Is UT Sniper free?</summary><p>Yes. It is free and open source under the MIT license. The full code is on GitHub.</p></details><details><summary>Which browsers and languages are supported?</summary><p>Firefox and Chrome with Tampermonkey. The interface is available in English, French and Spanish, in light or dark theme.</p></details><details><summary>Are my EA credentials safe?</summary><p>Automatic login is off by default. If you enable it, your e-mail and password stay in Tampermonkey&#x27;s storage on your computer and are only sent to EA&#x27;s login form. They are not encrypted, so anyone with access to your computer session can read them.</p></details></section>
+<footer>Made by CEstUnNom and Claude (Anthropic). MIT license. · <a href="https://github.com/CEstUnNom/ut-sniper">GitHub</a></footer>
+</main>
+</body>
+</html>
