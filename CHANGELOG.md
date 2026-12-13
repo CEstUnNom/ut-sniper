@@ -1,0 +1,13 @@
+# Changelog
+
+## 4.0.0 (2026-12-13)
+
+First public release.
+
+- New interface: navigation bar (Snipe, Sale, Collection, Tools, Results, Settings), light and dark themes (automatic by default).
+- Interface in English, French and Spanish (follows the browser language, switch in the navigation bar).
+- Collection: completion of any FUT Gallery section (major leagues and other leagues), with a target tier (B, A, S or the highest reachable), a budget and a max loss. The former Gallery mode is kept as "Profitable points".
+- Max bid: one rule per filter (fixed amount, % of FUTBIN price, or net resale minus a margin). Previously the highest of the three was used.
+- Rarely used settings (EA IDs, EA errors) grouped in collapsed "Advanced" sections.
+- Automatic login: explicit warning about where credentials are stored.
+- FUT Gallery data grouped in one block at the top of the script, to ease updates.
