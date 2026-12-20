@@ -17,7 +17,7 @@ The interface is available in **English, French and Spanish**, with light and da
 - **Sniping**: several filters in rotation (player, quality, rarity, position, league, nation, club), fixed max price, % of the FUTBIN price, or an automatic floor measured on the market.
 - **Bids**: bids on auctions ending soon, automatic outbidding, one max-bid rule per filter (fixed amount, % of FUTBIN, or net resale minus a margin).
 - **Selling**: automatic listing after each purchase (FUTBIN or fut.gg price, minimum profit), relisting of unsold cards, clearing of sold items.
-- **Collection (FUT Gallery)**: completes a gallery section club by club, up to the tier you choose (B, A, S or the highest reachable), at the lowest cost. Counts your first-owner cards read from Paletools. A "profitable points" mode buys missing cards only when they can be resold at a profit.
+- **Collection (FUT Gallery)**: completes a gallery section club by club, up to the tier you choose (B, A, S or the highest reachable), at the lowest cost. Counts your first-owner cards read from Paletools. A "profitable points" mode covers every club collection plus the rarity sets (Icons, TOTW, Heroes, Holographics, Hall of FUT, Barclaysmen, Winter Wildcards, Ultimate Scream) and buys missing cards only when they can be resold at a profit.
 - **Tools**: Explorer (searches price windows with no unprofitable cards), Gem SBCs (points-gauge challenges), import of a FUTBIN SBC solution.
 - **Safety**: human-like search pace with presets, automatic pauses, safety pause when EA limits requests, immediate stop on captcha.
 - **Recovery**: automatic page reload and bot restart if the web app freezes; optional automatic login (see Privacy).

@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.1.0 (2026-12-20)
+
+- Collection → Profitable points now covers every FUT Gallery club collection (Liga Portugal, Trendyol Süper Lig and Liga BBVA MX added) and the rarity sets: Icons, TOTW, Heroes, Holographics, Hall of FUT, Barclaysmen, Winter Wildcards and Ultimate Scream.
+- Rarity sets: eligible cards are found on fut.gg (rarity name, Icons league, holographic flag), then their collected state is read in the EA web app.
+- Gallery data updated (club sets checked against Paletools 27.2.1, rarity thresholds from fut.gg).
+
 ## 4.0.1 (2026-12-13)
 
 - Translations completed for log messages, filter summaries (Auto mode, floor price) and combined messages (English and Spanish).
