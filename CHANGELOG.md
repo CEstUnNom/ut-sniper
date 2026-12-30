@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.3.0 (2026-12-30)
+
+- New Snipe → Market scan mode: short-term flips on every card above a chosen price, with a max price worked out card by card. fut.gg prices (every 5 min) are kept for 3 h to measure how fast each card moves.
+- Rising cards first (confirmed by two readings), then cards that drop on their own, then cards whose price moves often.
+- Falling-market protection: extra margin equal to the hourly fall, cards in free fall and recent releases (48 h) skipped, purchases blocked when several listings are already under the max price, share of coins per card capped.
+- Scan cards are listed for 1 h at the market price, then relisted lower step by step down to the accepted loss, and not bought again for 24 h. An isolated underpriced listing no longer sets the resale price.
+- Watch mode: records the purchases the scan would have made and their price 30 min later, without spending coins.
+
 ## 4.2.0 (2026-12-30)
 
 - Profitable points: first-owner cards are now taken into account (Paletools database, otherwise EA data). The set score keeps the best combination of first-owner cards (150 / 300 / 500 % bonus) and higher-rated cards, so a purchase is only targeted if it really raises the score.
