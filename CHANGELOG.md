@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.2.0 (2026-12-30)
+
+- Profitable points: first-owner cards are now taken into account (Paletools database, otherwise EA data). The set score keeps the best combination of first-owner cards (150 / 300 / 500 % bonus) and higher-rated cards, so a purchase is only targeted if it really raises the score.
+- Profitable points: a card that counts for several collections appears once, with the sum of the points it brings; cards are tried in order of points gained, then points per coin.
+- Collection details show which collected cards are first owner.
+
 ## 4.1.0 (2026-12-20)
 
 - Collection → Profitable points now covers every FUT Gallery club collection (Liga Portugal, Trendyol Süper Lig and Liga BBVA MX added) and the rarity sets: Icons, TOTW, Heroes, Holographics, Hall of FUT, Barclaysmen, Winter Wildcards and Ultimate Scream.
