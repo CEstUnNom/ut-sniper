@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.3.1 (2026-12-31)
+
+- Market scan: checks FUTBIN sales history before buying. A card must sell often enough (at least one sale every 60 min by default, adjustable), and its value is the median price of real sales, not the lowest listing.
+- Holographic cards with no known sale are never bought. If FUTBIN sales cannot be read, other cards are valued lower, based on your own past scan sales.
+- One unsold copy of a card at a time. Cards are listed no higher than what they really sell for.
+- Targets table shows sale price and sale frequency; holographic cards are marked "holo" in the log and the export.
+
 ## 4.3.0 (2026-12-30)
 
 - New Snipe → Market scan mode: short-term flips on every card above a chosen price, with a max price worked out card by card. fut.gg prices (every 5 min) are kept for 3 h to measure how fast each card moves.
