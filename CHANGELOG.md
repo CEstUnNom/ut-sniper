@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.3.2 (2026-12-31)
+
+- Page opening: the market scan no longer reads or computes anything before the EA session is open (4.3.0 and 4.3.1 went through every card while the login screen was loading).
+- Scan price readings and card names moved from Tampermonkey storage to the browser database (IndexedDB); old copies are moved at first launch. FUTBIN history is written less often while the scan runs.
+
 ## 4.3.1 (2026-12-31)
 
 - Market scan: checks FUTBIN sales history before buying. A card must sell often enough (at least one sale every 60 min by default, adjustable), and its value is the median price of real sales, not the lowest listing.
