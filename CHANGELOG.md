@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.3.3 (2026-12-31)
+
+- Startup trace: each step is noted in the browser before it runs. If the page freezes, the next opening shows which step did not finish (log and console). No account data is noted.
+- Rescue start after a freeze: no automatic bot restart or sign-in for 12 h, panel closed.
+- fut.gg prices are loaded only once the web app is connected; the search for EA's login button is limited to 0.4 s.
+
 ## 4.3.2 (2026-12-31)
 
 - Page opening: the market scan no longer reads or computes anything before the EA session is open (4.3.0 and 4.3.1 went through every card while the login screen was loading).
