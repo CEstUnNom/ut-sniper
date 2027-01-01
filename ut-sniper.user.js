@@ -9025,6 +9025,7 @@
                 if ("stopread" === act) return (load.cancel = !0), void setProgress("Arrêt demandé…");
                 "clearlog" === act && ((log = []), saveLog(), render(), Ge("Galerie : récap vidé."));
               }),
+              Nt.add(scheduleRender),
               render());
         };
       // Toutes les cartes lues (pour le mode Gemmes) : points EA exacts, sans doublon.
@@ -10976,6 +10977,7 @@
                 if ("stopread" === act) return (load.cancel = !0), void setProgress("Arrêt demandé…");
                 "clearlog" === act && ((log = []), saveLog(), render());
               }),
+              Nt.add(scheduleRender),
               render());
         };
       return { html, bind, refresh: render, next, idle, onBought, onListed, sellFloor, newRun, read, buildPlans, planSet, SETS: ALL_SETS, owners: readPaletoolsOwners };
@@ -11771,7 +11773,7 @@
           : null,
     Cu = () => {
       const e = Du();
-      e && (e.classList.add("is-open"), document.body.classList.add("uts-open"), ge("ui.panelOpen", !0), Tu());
+      e && (e.classList.add("is-open"), document.body.classList.add("uts-open"), ge("ui.panelOpen", !0), Tu(), ({ galerie: gal, galx: gx, scan: sc }[he().ui.activeTab] || { refresh() {} }).refresh());
     },
     qu = () => {
       vu && vu.classList.remove("is-open"),
