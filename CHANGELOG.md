@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.3.4 (2027-01-01)
+
+- Startup trace extended: script timers, Tampermonkey storage access, page loading phases, and time spent inside UT Sniper during each pause. File names only, never full addresses or account data.
+- After a freeze, a small box shows the report with a copy button and a "normal start" button. Third rescue level: the script stays idle.
+
 ## 4.3.3 (2026-12-31)
 
 - Startup trace: each step is noted in the browser before it runs. If the page freezes, the next opening shows which step did not finish (log and console). No account data is noted.

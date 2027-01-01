@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name        UT Sniper
-// @version     4.3.3
+// @version     4.3.4
 // @author      CEstUnNom & Claude (Anthropic)
 // @description Autobuyer / sniping bot for the EA FC 27 Ultimate Team web app: snipe, bids, auto-listing, FUT Gallery completion. Never modifies EA screens (Paletools compatible). English, French, Spanish.
 // @description:fr Autobuyer / sniper pour le web app EA FC 27 Ultimate Team : snipe, enchères, revente automatique, complétion de la Galerie FUT. Ne modifie jamais les écrans EA (compatible Paletools).
@@ -223,7 +223,7 @@
   const utsTr = (t) => utsI18n.tr(t),
     utsConfirm = (m) => window.confirm(utsTr(m));
 
-  const e = "4.3.3",
+  const e = "4.3.4",
     utsVersion = e;
   let t = null;
   const n = () => {
@@ -449,33 +449,99 @@
       now = () => Date.now(),
       save = () => {
         try {
-          on && localStorage.setItem(KEY, JSON.stringify(cur));
+          on && !dead && localStorage.setItem(KEY, JSON.stringify(cur));
         } catch (e) {}
       },
       worst = (d) => (d.gaps || []).reduce((m, g) => Math.max(m, g[1]), 0);
+    const W = () => {
+        try {
+          return "undefined" != typeof unsafeWindow && unsafeWindow ? unsafeWindow : window;
+        } catch (e) {
+          return window;
+        }
+      },
+      phase = (label, test) => {
+        try {
+          cur.ok || cur.ph.some((x) => x[0] === label) || (test() && (cur.ph.push([label, performance.now()]), save()));
+        } catch (e) {}
+      };
     let prev = null,
-      slow = null;
+      dead = !1,
+      spent = 0;
     try {
       prev = on ? JSON.parse(localStorage.getItem(KEY) || "null") : null;
     } catch (e) {}
     // Mauvais départ : la page n'a jamais atteint le web app connecté, et s'est figée ou a été fermée de force.
-    const bad = !!prev && !prev.ok && now() - prev.at < 432e5 && (!prev.closed || worst(prev) > 8e3),
-      keep = !!prev && prev.level > 0 && prev.ver === "4.3.3" && now() - prev.since < 432e5,
-      level = bad ? Math.min(2, (prev.level || 0) + 1) : keep ? prev.level : 0,
-      cur = { ver: "4.3.3", at: now(), since: keep || bad ? (prev.level ? prev.since : now()) : 0, level, open: [["chargement du script", now()]], done: [], gaps: [], beat: now(), ok: 0, closed: 0 },
+    const bad = !!prev && prev.ver === "4.3.4" && !prev.ok && now() - prev.at < 432e5 && (!prev.closed || worst(prev) > 8e3),
+      keep = !!prev && prev.level > 0 && prev.ver === "4.3.4" && now() - prev.since < 432e5,
+      level = bad ? Math.min(3, (prev.level || 0) + 1) : keep ? prev.level : 0,
+      cur = { ver: "4.3.4", at: now(), since: keep || bad ? (prev.level ? prev.since : now()) : 0, level, open: level > 2 ? [] : [["chargement du script", now()]], done: [], gaps: [], ph: [], errs: 0, beat: now(), ok: 0, closed: 0 },
       time = (t) => new Date(t).toLocaleTimeString("fr-FR"),
+      sec = (ms) => `${Math.round(ms / 100) / 10} s`,
       report = () => {
         if (!bad) return [];
-        const o = prev.open && prev.open[prev.open.length - 1];
+        const o = prev.open || [];
         return [
-          `Diagnostic v${prev.ver}, démarrage de ${time(prev.at)} (niveau ${prev.level || 0}) : ${o ? `bloqué dans « ${(prev.open || []).map((x) => x[0]).join(" > ")} » depuis ${time(o[1])}` : "aucune étape du script en cours au moment du blocage"}.`,
-          `Dernier signe de vie de la page : ${time(prev.beat)}. Pauses : ${(prev.gaps || []).map((g) => `${time(g[0])} ${Math.round(g[1] / 100) / 10} s (${g[2] || "hors script"})`).join(", ") || "aucune"}.`,
-          `Étapes finies : ${(prev.done || []).filter((x) => x[1] >= 5).map((x) => `${x[0]} ${x[1]} ms`).join(", ") || "aucune"}.`,
+          `Diagnostic v${prev.ver}, démarrage de ${time(prev.at)} (niveau ${prev.level || 0}) : ${o.length ? `bloqué dans « ${o.map((x) => x[0]).join(" > ")} » depuis ${time(o[o.length - 1][1])}` : "aucune étape suivie en cours à la fermeture"}.`,
+          `Dernier signe de vie de la page : ${time(prev.beat)}. Pauses : ${(prev.gaps || []).map((g) => `${time(g[0])} ${sec(g[1])}, dont ${sec(g[2] || 0)} dans UT Sniper${g[3] ? ` [pendant ce temps : ${g[3]}]` : ""}`).join(" ; ") || "aucune"}.`,
+          `Chargement : ${(prev.ph || []).map((x) => `${x[0]} ${sec(x[1])}`).join(", ") || "aucune étape atteinte"}. Erreurs de page : ${prev.errs || 0}.`,
+          `Étapes de 20 ms et plus : ${(prev.done || []).filter((x) => x[1] >= 20).sort((a, b) => b[1] - a[1]).slice(0, 25).map((x) => `${x[0]} ${x[1]} ms${x[2] > 1 ? ` (×${x[2]})` : ""}`).join(", ") || "aucune"}.`,
         ];
+      },
+      // Fichiers en cours de chargement pendant une pause : nom seul, jamais l'adresse complète (elle peut contenir la session).
+      files = (from) => {
+        try {
+          const o = performance.timeOrigin;
+          return performance
+            .getEntriesByType("resource")
+            .filter((x) => o + x.responseEnd > from && x.duration > 300)
+            .sort((a, b) => b.duration - a.duration)
+            .slice(0, 4)
+            .map((x) => {
+              const u = new URL(x.name, location.href);
+              return `${u.hostname}/…/${(u.pathname.split("/").pop() || "").slice(0, 40)} ${sec(x.duration)}`;
+            })
+            .join(", ");
+        } catch (e) {
+          return "";
+        }
+      },
+      // Encart affiché après un mauvais départ : texte à copier et retour au démarrage normal.
+      box = () => {
+        if (!document.body || document.getElementById("uts-diag")) return;
+        const el = document.createElement("div"),
+          btn = (t, fn) => {
+            const b = document.createElement("button");
+            (b.type = "button"), (b.textContent = t), (b.style.cssText = "margin:8px 8px 0 0;padding:6px 10px;border:1px solid #888;border-radius:6px;background:#2a2d33;color:#fff;cursor:pointer;font:inherit"), b.addEventListener("click", () => fn(b)), el.appendChild(b);
+          },
+          txt = report().join("\n");
+        el.id = "uts-diag";
+        el.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:2147483600;max-width:460px;max-height:60vh;overflow:auto;padding:12px 14px;border-radius:10px;background:#16181c;color:#f2f2f2;font:13px/1.45 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5);white-space:pre-wrap";
+        el.textContent = `UT Sniper : ${level > 2 ? "script en veille" : `démarrage de secours (niveau ${level})`}${txt ? ` après un blocage.\n\n${txt}\n` : ".\n"}`;
+        txt &&
+          btn("Copier le diagnostic", (b) => {
+            const ta = document.createElement("textarea");
+            (ta.value = txt), document.body.appendChild(ta), ta.select();
+            let ok = !1;
+            try {
+              ok = document.execCommand("copy");
+            } catch (e) {}
+            ta.remove(), (b.textContent = ok ? "Copié" : "Copie refusée : sélectionne le texte");
+          });
+        btn("Démarrage normal", () => {
+          dead = !0;
+          try {
+            localStorage.removeItem(KEY);
+          } catch (e) {}
+          window.location.reload();
+        });
+        btn("Fermer", () => el.remove());
+        document.body.appendChild(el);
       },
       mark = (label, fn) => {
         if (!on || cur.ok) return fn();
-        const t = now();
+        const t = now(),
+          top = !cur.open.length;
         cur.open.push([label, t]), save();
         try {
           return fn();
@@ -483,24 +549,34 @@
           const k = cur.open.findIndex((x) => x[0] === label && x[1] === t),
             ms = now() - t;
           k >= 0 && cur.open.splice(k, 1);
-          ms > 1e3 && (slow = [label, now()]);
+          top && (spent += ms);
           const old = cur.done.find((x) => x[0] === label);
-          old ? (old[1] = Math.max(old[1], ms)) : cur.done.push([label, ms]);
+          old ? ((old[1] = Math.max(old[1], ms)), (old[2] += 1)) : cur.done.push([label, ms, 1]);
           ms > 50 && save();
         }
       };
     if (on) {
+      cur.ph.push(["script lancé", performance.now()]);
+      document.addEventListener("DOMContentLoaded", () => (phase("page lue", () => 1), (bad || level > 2) && box()), { once: !0 });
+      window.addEventListener("load", () => (phase("page chargée", () => 1), (bad || level > 2) && box()), { once: !0 });
+      "loading" !== document.readyState && (bad || level > 2) && window.setTimeout(box, 500);
+      window.addEventListener("error", () => !cur.ok && (cur.errs += 1));
       save();
       report().forEach((x) => console.warn(`[UT Sniper] ${x}`));
       let last = now(),
         seenBar = 0,
+        spentAt = 0,
         lastSave = 0;
-      const tm = setInterval(() => {
+      const tm = window.setInterval(() => {
         const t = now();
-        t - last > 2e3 && !document.hidden && (cur.gaps.push([last, t - last, slow && t - slow[1] < t - last + 1e3 ? slow[0] : ""]), (cur.gaps = cur.gaps.slice(-8)));
+        t - last > 2e3 && !document.hidden && (cur.gaps.push([last, t - last, spent - spentAt, files(last)]), (cur.gaps = cur.gaps.slice(-8)));
         last = t;
+        spentAt = spent;
         cur.beat = t;
-        if (!seenBar && document.querySelector(".ut-tab-bar, .ut-tab-bar-view")) (seenBar = t), cur.done.push(["web app connecté", t - cur.at]);
+        phase("classes EA prêtes", () => "function" == typeof W().UTSearchCriteriaDTO);
+        phase("services EA prêts", () => W().services && W().services.Item);
+        phase("écran de connexion", () => document.querySelector(".ut-login"));
+        if (!seenBar && document.querySelector(".ut-tab-bar, .ut-tab-bar-view")) (seenBar = t), phase("web app connecté", () => 1);
         // Encore 45 s de suivi après la connexion, puis plus rien.
         if (seenBar && t - seenBar > 45e3) return (cur.ok = 1), save(), clearInterval(tm);
         t - lastSave >= 1e3 && ((lastSave = t), save());
@@ -508,15 +584,26 @@
       window.addEventListener("pagehide", () => ((cur.closed = 1), save()));
       window.addEventListener("pageshow", (e) => e.persisted && ((cur.closed = 0), save()));
     }
-    return { level, bad, report, mark, on, loaded: () => (cur.done.push(["chargement du script", now() - cur.at]), (cur.open = []), save()) };
+    // Minuteries du script : chacune est notée avec sa ligne tant que le démarrage n'est pas terminé.
+    const timer = (kind) => (fn, ms, ...a) => {
+      if (!on || cur.ok || "function" != typeof fn) return window[kind](fn, ms, ...a);
+      const m = (String(new Error().stack || "").split("\n").filter((x) => /:\d+:\d+/.test(x))[1] || "").match(/:(\d+):\d+\)?\s*$/),
+        label = `minuterie l.${m ? m[1] : "?"}`;
+      return window[kind]((...x) => mark(label, () => fn(...x)), ms, ...a);
+    };
+    return { level, bad, report, mark, on, box, timer, loaded: () => (cur.done.push(["chargement du script", now() - cur.at, 1]), (cur.open = []), save()) };
   })();
+  // Niveau 3 : le script ne fait plus rien, pour savoir si sa seule présence suffit à figer la page.
+  if (utsDiag.on && utsDiag.level > 2) return void console.warn("[UT Sniper] script en veille après plusieurs blocages.");
+  const setTimeout = utsDiag.timer("setTimeout"),
+    setInterval = utsDiag.timer("setInterval");
   let q = !1;
   const R = "function" == typeof GM_getValue ? GM_getValue : null,
     U = "function" == typeof GM_setValue ? GM_setValue : null,
     L = (e, t) => {
       try {
         if (R) {
-          const t = R(C + e, null);
+          const t = utsDiag.mark(`lecture ${e}`, () => R(C + e, null));
           if (null != t) return "string" == typeof t ? JSON.parse(t) : t;
         }
       } catch (e) {}
@@ -531,7 +618,7 @@
       const n = JSON.stringify(t);
       let r = !1;
       try {
-        U && (U(C + e, n), (r = !0));
+        U && (utsDiag.mark(`écriture ${e} ${Math.round(n.length / 1024)} Ko`, () => U(C + e, n)), (r = !0));
       } catch (e) {}
       if (!r)
         try {
