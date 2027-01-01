@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.3.5 (2027-01-01)
+
+- Fixed: the page froze at launch (up to 44 s in Firefox). Profitable points recalculated every gallery target as soon as prices loaded, even with its tab closed. This dates back to 4.2.0.
+- Profitable points: same results, much faster calculation, done in the background without blocking the page, and only when its tab is shown or its mode is running. Collection completion is no longer calculated while its tab is closed either.
+
 ## 4.3.4 (2027-01-01)
 
 - Startup trace extended: script timers, Tampermonkey storage access, page loading phases, and time spent inside UT Sniper during each pause. File names only, never full addresses or account data.
